@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claire | 國際認證催眠導師與身心靈教育家</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #fcfbf9;
+            --bg-secondary: #f4f1eb;
+            --text-main: #333333;
+            --text-light: #666666;
+            --accent-green: #5c3d2e;
+            --accent-light: #7d5a47;
+            --border-light: #e6e2d8;
+            --nav-height: 68px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+
+        a { text-decoration: none; color: var(--accent-green); transition: opacity 0.25s ease; }
+        a:hover { opacity: 0.7; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 90px 0; }
+        .text-center { text-align: center; }
+
+        /* ========== 導覽列 ========== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-main);
+            border-bottom: 1px solid var(--border-light);
+            transition: box-shadow 0.3s ease;
+        }
+        nav.scrolled { box-shadow: 0 2px 12px rgba(74, 83, 71, 0.08); }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: var(--nav-height);
+        }
+
+        .logo { font-size: 1.15rem; font-weight: 700; letter-spacing: 2px; color: var(--accent-green); }
+
+        .nav-links { display: flex; align-items: center; gap: 32px; }
+        .nav-links a { font-size: 0.88rem; color: var(--text-light); letter-spacing: 0.5px; }
+        .nav-links a:hover { color: var(--accent-green); opacity: 1; }
+
+        /* 漢堡按鈕 */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 1.5px;
+            background-color: var(--accent-green);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform-origin: center;
+        }
+        .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        /* 手機選單抽屜 */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            right: 0;
+            background-color: var(--bg-main);
+            border-bottom: 1px solid var(--border-light);
+            padding: 24px;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 99;
+            box-shadow: 0 8px 24px rgba(74, 83, 71, 0.08);
+            animation: slideDown 0.25s ease;
+        }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a { font-size: 1rem; color: var(--text-main); padding: 8px 0; border-bottom: 1px solid var(--border-light); }
+        .mobile-menu a:last-child { border-bottom: none; }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== 英雄首圖區 ========== */
+        .hero {
+            position: relative;
+            min-height: calc(100vh - var(--nav-height));
+            overflow: hidden;
+        }
+        .hero-image {
+            position: absolute;
+            inset: 0;
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: right top;
+            display: block;
+        }
+        /* 左側漸層遮罩，讓文字清晰可讀 */
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to right,
+                rgba(252, 251, 249, 0.92) 0%,
+                rgba(252, 251, 249, 0.75) 40%,
+                rgba(252, 251, 249, 0) 62%
+            );
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: calc(100vh - var(--nav-height));
+            width: 52%;
+            padding: 80px 40px 80px max(60px, calc((100vw - 1000px) / 2 + 24px));
+        }
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--accent-light);
+            border: 1px solid rgba(125, 90, 71, 0.35);
+            padding: 6px 18px;
+            margin-bottom: 32px;
+            border-radius: 2px;
+            align-self: flex-start;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            line-height: 1.55;
+            color: var(--accent-green);
+            margin-bottom: 28px;
+        }
+        .hero p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 44px;
+            max-width: 420px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: #fff;
+            padding: 14px 40px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            border-radius: 2px;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+        .btn:hover { background-color: var(--accent-light); opacity: 1; color: #fff; transform: translateY(-1px); }
+
+        /* ========== 數據成就區 ========== */
+        .impact { background-color: var(--bg-secondary); padding: 64px 0; }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 44px 20px;
+            text-align: center;
+        }
+        .impact-item { padding: 0 8px; }
+        .impact-item .num {
+            font-size: 2.5rem;
+            color: var(--accent-green);
+            display: block;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+        .impact-item .label { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+
+        /* ========== 時間軸 ========== */
+        .journey-title { margin-bottom: 56px; font-size: 1.9rem; }
+        .timeline { position: relative; max-width: 780px; margin: 0 auto; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 0;
+            height: calc(100% - 8px);
+            width: 1px;
+            background: linear-gradient(to bottom, var(--accent-green), var(--border-light));
+        }
+        .timeline-item { position: relative; padding-left: 36px; margin-bottom: 44px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: -4px;
+            width: 9px;
+            height: 9px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(74, 83, 71, 0.12);
+        }
+        .time-tag {
+            font-family: 'Noto Serif TC', serif;
+            color: var(--accent-light);
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+            display: block;
+            letter-spacing: 1px;
+        }
+        .timeline-item h3 { font-size: 1.2rem; margin-bottom: 12px; }
+        .timeline-item p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* ========== 核心專業區 ========== */
+        .expertise { background-color: var(--bg-secondary); }
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .card {
+            background-color: var(--bg-main);
+            padding: 36px 32px;
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            transition: box-shadow 0.25s ease;
+        }
+        .card:hover { box-shadow: 0 4px 20px rgba(74, 83, 71, 0.08); }
+        .card h3 { font-size: 1.15rem; color: var(--accent-green); margin-bottom: 18px; }
+        .card ul { list-style: none; color: var(--text-light); }
+        .card ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 16px;
+            font-size: 0.93rem;
+        }
+        .card ul li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* ========== 理念區 ========== */
+        .philosophy { background-color: var(--accent-green); color: #fcfbf9; text-align: center; }
+        .quote-mark { font-size: 5rem; opacity: 0.15; line-height: 0; margin-bottom: 48px; }
+        .philosophy p {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.45rem;
+            line-height: 2.3;
+            max-width: 680px;
+            margin: 0 auto;
+            letter-spacing: 2px;
+        }
+        .philosophy .highlight { color: #d4c5b0; }
+
+        /* ========== 聯絡資訊區 ========== */
+        .contact-wrapper { max-width: 800px; margin: 0 auto; }
+        .contact-intro { text-align: center; color: var(--text-light); margin-bottom: 48px; font-size: 0.98rem; }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            background-color: var(--bg-secondary);
+            padding: 48px 52px;
+            border-radius: 4px;
+            border: 1px solid var(--border-light);
+        }
+        .contact-box h3 { color: var(--accent-green); margin-bottom: 16px; font-size: 1.1rem; }
+        .contact-box ul { list-style: none; }
+        .contact-box ul li {
+            margin-bottom: 12px;
+            font-size: 0.93rem;
+            word-break: break-all;
+        }
+        .contact-box ul li a {
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-light);
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .contact-box ul li a:hover {
+            color: var(--accent-green);
+            border-bottom-color: var(--accent-green);
+            opacity: 1;
+        }
+
+        /* ========== 證書 Logo Wall ========== */
+        .cert-wall { background-color: var(--bg-main); }
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 48px;
+        }
+        .cert-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 28px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            background-color: var(--bg-secondary);
+            transition: box-shadow 0.25s ease, transform 0.2s ease;
+        }
+        .cert-badge:hover {
+            box-shadow: 0 4px 16px rgba(92, 61, 46, 0.1);
+            transform: translateY(-2px);
+        }
+        .cert-abbr {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        .cert-name {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ========== 學員回饋 ========== */
+        .testimonials { background-color: var(--bg-secondary); }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .testimonial-card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: box-shadow 0.25s ease;
+        }
+        .testimonial-card:hover { box-shadow: 0 4px 20px rgba(92, 61, 46, 0.08); }
+        .t-quote {
+            font-size: 2.8rem;
+            color: var(--accent-green);
+            opacity: 0.25;
+            line-height: 1;
+        }
+        .t-text {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.9;
+            flex: 1;
+        }
+        .t-author {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+        }
+        .t-name {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.95rem;
+            color: var(--accent-green);
+            font-weight: 500;
+        }
+        .t-role { font-size: 0.82rem; color: var(--text-light); }
+
+        /* RWD 補充 */
+        @media (max-width: 768px) {
+            .cert-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .testimonial-grid { grid-template-columns: 1fr; gap: 20px; }
+            .testimonial-card { padding: 28px 24px; }
+        }
+        @media (max-width: 480px) {
+            .cert-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .cert-badge { padding: 20px 10px; }
+            .cert-abbr { font-size: 0.9rem; }
+            .cert-name { font-size: 0.7rem; }
+        }
+
+        /* ========== 頁尾 ========== */
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid var(--border-light);
+            color: #aaa;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== 回到頂部 ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 24px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-green);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.2s ease;
+            z-index: 98;
+        }
+        .back-to-top.visible { opacity: 1; pointer-events: auto; }
+        .back-to-top:hover { transform: translateY(-2px); }
+
+        /* ========== 進場動畫 ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ========== RWD 平板 ========== */
+        @media (max-width: 768px) {
+            :root { --nav-height: 60px; }
+
+            .hamburger { display: flex; }
+            .nav-links { display: none; }
+
+            .section-padding { padding: 64px 0; }
+
+            /* Hero 手機：圖片在上，文字在下 */
+            .hero {
+                display: block;
+                min-height: unset;
+                position: relative;
+                overflow: hidden;
+            }
+            .hero-image {
+                position: relative !important;
+                inset: auto !important;
+                height: 320px;
+                width: 100%;
+                display: block;
+            }
+            .hero-image img {
+                object-position: center 10%;
+            }
+            .hero-image::after {
+                background: linear-gradient(
+                    to bottom,
+                    rgba(252,251,249,0) 50%,
+                    rgba(252,251,249,0.5) 80%,
+                    rgba(252,251,249,1) 100%
+                );
+            }
+            .hero-content {
+                position: relative !important;
+                min-height: unset;
+                width: 100%;
+                padding: 32px 28px 52px;
+                text-align: center;
+                align-items: center;
+            }
+            .hero-eyebrow { align-self: center; }
+            .hero h1 { font-size: 1.65rem; letter-spacing: 0.5px; }
+            .hero p { font-size: 0.95rem; max-width: 100%; }
+            .hero .btn { width: 100%; text-align: center; }
+
+            .impact { padding: 52px 0; }
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 36px 16px;
+            }
+
+            .journey-title { font-size: 1.6rem; margin-bottom: 44px; }
+
+            .expertise-grid { grid-template-columns: 1fr; gap: 20px; }
+            .card { padding: 28px 24px; }
+
+            .philosophy p { font-size: 1.2rem; line-height: 2.1; }
+            .quote-mark { font-size: 3.5rem; margin-bottom: 32px; }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                padding: 32px 28px;
+            }
+        }
+
+        /* ========== RWD 小手機 ========== */
+        @media (max-width: 480px) {
+            .container { padding: 0 18px; }
+
+            .hero-image { height: 270px; }
+            .hero-content { padding: 32px 18px 48px; }
+            .hero-eyebrow { font-size: 0.75rem; letter-spacing: 2px; }
+            .hero h1 { font-size: 1.55rem; }
+            .hero p { font-size: 0.92rem; margin-bottom: 36px; }
+            .btn { padding: 13px 32px; font-size: 0.85rem; }
+
+            .impact-grid { gap: 28px 12px; }
+            .impact-item .num { font-size: 2rem; }
+            .impact-item .label { font-size: 0.82rem; }
+
+            .timeline-item { padding-left: 28px; }
+            .timeline-item h3 { font-size: 1.1rem; }
+
+            .philosophy { padding: 56px 0; }
+            .philosophy p { font-size: 1.05rem; line-height: 2; }
+
+            .contact-grid { padding: 24px 20px; }
+
+            .back-to-top { bottom: 20px; right: 16px; width: 36px; height: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <div class="logo serif">Claire</div>
+            <div class="nav-links">
+                <a href="#about">我的故事</a>
+                <a href="#expertise">專業認證</a>
+                <a href="#contact">聯絡合作</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 手機抽屜選單 -->
+    <div class="mobile-menu" id="mobileMenu" role="navigation">
+        <a href="#about" class="mobile-link">我的故事</a>
+        <a href="#expertise" class="mobile-link">專業認證</a>
+        <a href="#contact" class="mobile-link">聯絡合作</a>
+    </div>
+
+    <!-- 英雄首圖區 -->
+    <section class="hero">
+        <div class="hero-image">
+            <img src="https://res.cloudinary.com/dedmbsvru/image/upload/v1781753360/personal_resume_tjlj2o.png" alt="Claire 個人照" loading="eager">
+        </div>
+        <div class="hero-content fade-in">
+            <span class="hero-eyebrow serif">理科 × 意識科學</span>
+            <h1 class="serif">理科邏輯與意識科學的橋樑<br>我是 Claire，台灣唯一<br>OMNI 認證催眠導師。</h1>
+            <p>將工程師的邏輯能力與 14 年潛意識探索經驗揉合。我的工作不是提供虛無縹緲的安慰，而是教授你如何啟動大腦與潛意識的管理機制，在現實生活中創造具體的豐盛與平衡。</p>
+            <a href="#contact" class="btn serif">邀約授課與諮詢</a>
+        </div>
+    </section>
+
+    <!-- 數據與成就區 -->
+    <section class="impact">
+        <div class="container impact-grid">
+            <div class="impact-item fade-in">
+                <span class="num serif">14+</span>
+                <span class="label">年專業執業經驗</span>
+            </div>
+            <div class="impact-item fade-in">
+                <span class="num serif">1000+</span>
+                <span class="label">深度療癒個案與學員</span>
+            </div>
+            <div class="impact-item fade-in">
+                <span class="num serif">28k+</span>
+                <span class="label">YouTube 訂閱與讀者</span>
+            </div>
+            <div class="impact-item fade-in">
+                <span class="num serif">100+</span>
+                <span class="label">場實體開課與教學實績</span>
+            </div>
+            <div class="impact-item fade-in">
+                <span class="num serif">10+</span>
+                <span class="label">場主辦國外大師高階課程</span>
+            </div>
+            <div class="impact-item fade-in">
+                <span class="num serif">15+</span>
+                <span class="label">場翻譯海外大師課程與療法</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 意識軌跡時間軸 -->
+    <section id="about" class="section-padding container">
+        <h2 class="serif text-center journey-title fade-in">從工程師到身心靈導師</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <span class="time-tag">2011 以前</span>
+                <h3 class="serif">竹科 IP 工程師：嚴謹邏輯與跨國訴訟</h3>
+                <p>畢業於清大化工與交大科管所。曾在竹科擔任智慧財產權工程師，專責處理美國專利訴訟與日本專利授權。這段極度要求嚴密邏輯、法規解構與跨國談判的理科訓練，成為日後解構複雜意識系統的最強基石。</p>
+            </div>
+            <div class="timeline-item fade-in">
+                <span class="time-tag">2011 年</span>
+                <h3 class="serif">接觸身心靈療癒：發現潛意識的深層力量</h3>
+                <p>正式接觸身心靈療癒課程，親眼見證大腦與能量在進入特定波頻時釋放的強大轉化力。深刻意識到「邏輯只能解決表象問題，潛意識才能改寫人生底層程式」，從此跨入心靈探索的大門。</p>
+            </div>
+            <div class="timeline-item fade-in">
+                <span class="time-tag">2012 – 2025</span>
+                <h3 class="serif">十餘年深耕：走向國際與多元整合</h3>
+                <p>取得台灣唯一正式 OMNI 催眠師資格，並囊括 SRT、Access Bars 等多項頂尖國際認證。期間主辦多場美澳導師大型工作坊，並為交大校友會、企業機構提供內訓，將靈性技術落地化。</p>
+            </div>
+            <div class="timeline-item fade-in">
+                <span class="time-tag">現在與未來</span>
+                <h3 class="serif">跨界融合：意識探索、催眠與科技</h3>
+                <p>將 14 年執業智慧系統化，推出《14天好運養成計畫》YouTube 系列課程。前瞻性地結合 AI 科技（如線上靈性牌卡抽牌、製作 AI 生命靈數計算）與自媒體，致力將意識智慧普及給廣大的現代高壓族群。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心專業區 -->
+    <section id="expertise" class="section-padding expertise">
+        <div class="container">
+            <h2 class="serif text-center journey-title fade-in">核心專業與國際認證</h2>
+            <div class="expertise-grid">
+                <div class="card fade-in">
+                    <h3 class="serif">臨床催眠與潛意識工程</h3>
+                    <ul>
+                        <li>台灣唯一正式 OMNI 催眠師</li>
+                        <li>NGH 美國國家催眠師公會認證</li>
+                        <li>QHHT 量子催眠療癒師</li>
+                        <li>NBHEC 催眠療癒師</li>
+                    </ul>
+                </div>
+                <div class="card fade-in">
+                    <h3 class="serif">量子意識與系統重組</h3>
+                    <ul>
+                        <li>Access Bars® 官方導師 / 執行師</li>
+                        <li>Access Facelift® 官方導師 / 執行師</li>
+                        <li>SRT 靈性反應療法專業執行師</li>
+                        <li>超越極限療癒專業執行師</li>
+                    </ul>
+                </div>
+                <div class="card fade-in">
+                    <h3 class="serif">正念覺察與心智訓練</h3>
+                    <ul>
+                        <li>內觀 (Vipassana) 十日深度修習</li>
+                        <li>MBSR 正念減壓療法專業修習</li>
+                        <li>印度合一大學官方認證訓練師</li>
+                    </ul>
+                </div>
+                <div class="card fade-in">
+                    <h3 class="serif">精微體療癒與能量醫學</h3>
+                    <ul>
+                        <li>擴大療癒法一階官方導師</li>
+                        <li>般尼克療癒初 / 高級 / 心理療癒班</li>
+                        <li>金錢靈氣宗師級 (Grand Master)</li>
+                        <li>臼井靈氣一階修習</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 證書 Logo Wall -->
+    <section class="section-padding cert-wall">
+        <div class="container">
+            <h2 class="serif text-center journey-title fade-in">國際認證機構</h2>
+            <div class="cert-grid">
+                <div class="cert-badge fade-in">
+                    <div class="cert-abbr">OMNI</div>
+                    <div class="cert-name">Omni Hypnosis<br>Training Center</div>
+                </div>
+                <div class="cert-badge fade-in">
+                    <div class="cert-abbr">NGH</div>
+                    <div class="cert-name">National Guild of<br>Hypnotists</div>
+                </div>
+                <div class="cert-badge fade-in">
+                    <div class="cert-abbr">QHHT</div>
+                    <div class="cert-name">Quantum Healing<br>Hypnosis Technique</div>
+                </div>
+                <div class="cert-badge fade-in">
+                    <div class="cert-abbr">NBHEC</div>
+                    <div class="cert-name">National Board for<br>Hypnotherapy & Education</div>
+                </div>
+                <div class="cert-badge fade-in">
+                    <div class="cert-abbr">ACCESS</div>
+                    <div class="cert-name">Access Consciousness®<br>Bars & Facelift</div>
+                </div>
+                <div class="cert-badge fade-in">
+                    <div class="cert-abbr">SRT</div>
+                    <div class="cert-name">Spiritual Response<br>Therapy</div>
+                </div>
+                <div class="cert-badge fade-in">
+                    <div class="cert-abbr">MBSR</div>
+                    <div class="cert-name">Mindfulness-Based<br>Stress Reduction</div>
+                </div>
+                <div class="cert-badge fade-in">
+                    <div class="cert-abbr">ONENESS</div>
+                    <div class="cert-name">Oneness University<br>India</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 理念區 -->
+    <section class="section-padding philosophy">
+        <div class="container">
+            <div class="quote-mark serif">"</div>
+            <p class="fade-in">我相信意識決定現實。<br><br>
+            當我們改變內在的信念、情緒與能量，<br>
+            外在世界也將開始改變。<br><br>
+            我的工作不是給學生答案，<br>
+            <span class="highlight">而是引領每個人發現自己本來就擁有的智慧。</span></p>
+        </div>
+    </section>
+
+    <!-- 學員回饋 -->
+    <section class="section-padding testimonials">
+        <div class="container">
+            <h2 class="serif text-center journey-title fade-in">學員心得回饋</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="t-quote serif">"</div>
+                    <p class="t-text">上完 Claire 的催眠課程之後，我才第一次真正感受到「放鬆」是什麼感覺。以前以為焦慮是我的天性，現在才知道那只是一個可以被改寫的程式。</p>
+                    <div class="t-author">
+                        <span class="t-name">Shannon L.</span>
+                        <span class="t-role">竹科工程師｜OMNI 催眠課學員</span>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="t-quote serif">"</div>
+                    <p class="t-text">Claire 是我見過最能把「看不見的東西」說得讓理工人聽懂的老師。她不用玄學包裝，而是拆解原理——這對我這種凡事要求邏輯的人來說，非常珍貴。</p>
+                    <div class="t-author">
+                        <span class="t-name">James C.</span>
+                        <span class="t-role">銀行副理｜Access Bars 學員</span>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="t-quote serif">"</div>
+                    <p class="t-text">參加了 Claire 主辦的海外大師工作坊後，我的人生觀徹底改變了。她的翻譯不只是語言轉換，更是將能量與意圖同步傳遞，讓每一個字都落地。</p>
+                    <div class="t-author">
+                        <span class="t-name">Vivian H.</span>
+                        <span class="t-role">瑜珈老師｜SRT 進階學員</span>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="t-quote serif">"</div>
+                    <p class="t-text">一開始只是抱著好奇的心態報名，沒想到三個月後，我不只解開了童年的情緒結，連工作上的瓶頸也跟著打開了。感謝 Claire 一路引導我看見自己。</p>
+                    <div class="t-author">
+                        <span class="t-name">Elaine W.</span>
+                        <span class="t-role">企業主管｜個人深度催眠個案</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡資訊區 -->
+    <section id="contact" class="section-padding container">
+        <div class="contact-wrapper">
+            <h2 class="serif text-center journey-title fade-in">邀約授課與諮詢</h2>
+            <p class="contact-intro fade-in">無論是大專院校推廣教育提案、企業內部員工培訓，<br class="hide-mobile">或是個人的深度潛意識探索，都歡迎與我聯繫。</p>
+            <div class="contact-grid fade-in">
+                <div class="contact-box">
+                    <h3 class="serif">▎官方網站</h3>
+                    <ul>
+                        <li><a href="https://www.asiaqhht.com" target="_blank" rel="noopener">asiaqhht.com</a></li>
+                        <li><a href="https://www.greatyifei.com" target="_blank" rel="noopener">greatyifei.com</a></li>
+                        <li><a href="http://asiaqhht.blogspot.com" target="_blank" rel="noopener">asiaqhht.blogspot.com</a></li>
+                        <li style="margin-top: 16px;">Email：<a href="mailto:jouage@gmail.com">jouage@gmail.com</a></li>
+                    </ul>
+                </div>
+                <div class="contact-box">
+                    <h3 class="serif">▎影音頻道</h3>
+                    <ul>
+                        <li>YouTube：<br><a href="https://www.youtube.com/c/ChiuClaire-Healer" target="_blank" rel="noopener">ChiuClaire-Healer</a></li>
+                        <li style="margin-top: 16px;">Apple Podcast：<br><a href="https://apple.co/3j68cP2" target="_blank" rel="noopener">點擊收聽</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Claire. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 回到頂部按鈕 -->
+    <button class="back-to-top" id="backToTop" aria-label="回到頂部">↑</button>
+
+    <script>
+        // 黏性導覽列捲動效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+                backToTop.classList.add('visible');
+            } else {
+                navbar.classList.remove('scrolled');
+                backToTop.classList.remove('visible');
+            }
+        }, { passive: true });
+
+        // 回到頂部
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 漢堡選單
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // 點選手機連結後關閉選單
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // 捲動進場動畫 (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    // 同一批次錯開出現
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, (entry.target.dataset.delay || 0));
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        // 為同容器內的元素加上錯開延遲
+        document.querySelectorAll('.fade-in').forEach((el) => {
+            const parent = el.parentElement;
+            const siblings = parent.querySelectorAll('.fade-in');
+            const idx = Array.from(siblings).indexOf(el);
+            if (siblings.length > 1) el.dataset.delay = idx * 80;
+            observer.observe(el);
+        });
+
+        // layout 完成後，立即顯示已在視窗內的元素
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                document.querySelectorAll('.fade-in:not(.visible)').forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        setTimeout(() => el.classList.add('visible'), Number(el.dataset.delay) || 0);
+                        observer.unobserve(el);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
