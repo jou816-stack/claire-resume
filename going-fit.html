@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>埋線瘦身追蹤</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-text-primary: #1a1a1a;
+      --color-text-secondary: #666;
+      --color-text-tertiary: #999;
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f5f5f3;
+      --color-border-tertiary: rgba(0,0,0,0.12);
+      --color-border-secondary: rgba(0,0,0,0.22);
+      --border-radius-md: 8px;
+      --border-radius-lg: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-text-primary: #f0f0ee;
+        --color-text-secondary: #aaa;
+        --color-text-tertiary: #666;
+        --color-background-primary: #1e1e1c;
+        --color-background-secondary: #2a2a28;
+        --color-border-tertiary: rgba(255,255,255,0.1);
+        --color-border-secondary: rgba(255,255,255,0.2);
+      }
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-background-secondary);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      padding: 1.5rem 1rem;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    .header { margin-bottom: 1.5rem; }
+    .header h1 { font-size: 20px; font-weight: 500; }
+    .header p { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 1.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+    .tab { padding: 8px 16px; font-size: 13px; background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; color: var(--color-text-secondary); font-family: var(--font-sans); transition: all 0.15s; }
+    .tab.active { color: #533AB7; border-bottom-color: #533AB7; font-weight: 500; }
+    .tab:hover:not(.active) { color: var(--color-text-primary); }
+    .section { display: none; }
+    .section.active { display: block; }
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+    .metric-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+    .metric-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px; }
+    .metric-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+    .metric-unit { font-size: 12px; color: var(--color-text-secondary); margin-left: 2px; }
+    .metric-diff { font-size: 11px; margin-top: 4px; }
+    .diff-down { color: #0F6E56; }
+    .diff-up { color: #993C1D; }
+    .diff-same { color: var(--color-text-tertiary); }
+    .goal-section { margin-bottom: 1.5rem; }
+    .goal-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 12px; }
+    .goal-item { margin-bottom: 12px; }
+    .goal-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .goal-name { font-size: 12px; color: var(--color-text-secondary); }
+    .goal-nums { font-size: 12px; color: var(--color-text-primary); font-weight: 500; }
+    .progress-bar { height: 6px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+    .chart-wrap { position: relative; width: 100%; margin-bottom: 1.5rem; }
+    .chart-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 8px; }
+    .record-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 10px; }
+    .record-date { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+    .record-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .record-item { font-size: 12px; }
+    .record-item-label { color: var(--color-text-secondary); }
+    .record-item-val { color: var(--color-text-primary); font-weight: 500; }
+    .form-section { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 12px; color: var(--color-text-secondary); }
+    .form-group input { border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 8px 10px; font-size: 14px; background: var(--color-background-secondary); color: var(--color-text-primary); font-family: var(--font-sans); width: 100%; }
+    .form-group input:focus { outline: none; border-color: #7F77DD; }
+    .btn-primary { background: #533AB7; color: #EEEDFE; border: none; border-radius: var(--border-radius-md); padding: 10px 20px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font-sans); width: 100%; }
+    .btn-primary:hover { background: #3C3489; }
+    .diet-tips { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    .diet-tip-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+    .tip-tag { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 4px; margin: 2px; }
+    .tip-ok { background: #E1F5EE; color: #085041; }
+    .tip-no { background: #FAECE7; color: #712B13; }
+    .badge-first { display: inline-block; font-size: 11px; padding: 2px 8px; background: #EEEDFE; color: #3C3489; border-radius: 4px; margin-left: 8px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .week-tabs { display: flex; gap: 6px; margin-bottom: 1rem; }
+    .week-tab { padding: 6px 18px; font-size: 13px; background: none; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); cursor: pointer; color: var(--color-text-secondary); font-family: var(--font-sans); transition: all 0.15s; }
+    .week-tab.active { background: #533AB7; color: #EEEDFE; border-color: #533AB7; font-weight: 500; }
+    .week-content { display: none; }
+    .week-content.active { display: block; }
+    .day-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 10px; overflow: hidden; }
+    .day-header { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: var(--color-background-secondary); }
+    .day-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+    .day-kcal { font-size: 11px; color: var(--color-text-secondary); }
+    .meals { display: grid; grid-template-columns: 1fr 1fr; }
+    .meal { padding: 12px 14px; }
+    .meal:first-child { border-right: 0.5px solid var(--color-border-tertiary); }
+    .meal-tag { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 4px; display: inline-block; margin-bottom: 6px; }
+    .tag-b { background: #FAEEDA; color: #633806; }
+    .tag-l { background: #E6F1FB; color: #0C447C; }
+    .meal-main { font-size: 13px; color: var(--color-text-primary); font-weight: 500; line-height: 1.4; margin-bottom: 4px; }
+    .meal-side { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+    .kcal-badge { font-size: 10px; color: var(--color-text-tertiary); margin-top: 5px; }
+    .menu-tips { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 14px; margin-bottom: 1rem; font-size: 12px; color: var(--color-text-secondary); display: flex; gap: 14px; flex-wrap: wrap; }
+    .tip-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; margin-right: 4px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2 class="sr-only">埋線瘦身追蹤 App — 記錄每次回診數據，追蹤瘦身進度</h2>
+
+  <div class="header">
+    <h1><i class="ti ti-heart" aria-hidden="true" style="color:#D85A30; font-size:18px; margin-right:6px; vertical-align:-2px;"></i>埋線瘦身追蹤</h1>
+    <p>目標體重 48kg｜體脂 22%｜首次回診：2026/6/22</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('dashboard')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> 儀表板</button>
+    <button class="tab" onclick="switchTab('history')"><i class="ti ti-history" aria-hidden="true"></i> 歷史紀錄</button>
+    <button class="tab" onclick="switchTab('add')"><i class="ti ti-plus" aria-hidden="true"></i> 新增紀錄</button>
+    <button class="tab" onclick="switchTab('diet')"><i class="ti ti-salad" aria-hidden="true"></i> 飲食原則</button>
+    <button class="tab" onclick="switchTab('menu')"><i class="ti ti-calendar-week" aria-hidden="true"></i> 兩週菜單</button>
+  </div>
+
+  <div id="tab-dashboard" class="section active">
+    <div class="metric-grid" id="metrics-grid"></div>
+    <div class="goal-section">
+      <div class="goal-title"><i class="ti ti-target" aria-hidden="true" style="font-size:14px; margin-right:4px;"></i>目標進度</div>
+      <div id="goal-bars"></div>
+    </div>
+    <div class="chart-label">體重趨勢 (kg)</div>
+    <div class="chart-wrap" style="height: 200px;"><canvas id="weightChart" role="img" aria-label="體重趨勢折線圖">追蹤每次回診體重變化。</canvas></div>
+    <div class="chart-label" style="margin-top:1rem;">體脂率趨勢 (%)</div>
+    <div class="chart-wrap" style="height: 160px;"><canvas id="fatChart" role="img" aria-label="體脂率趨勢折線圖">追蹤每次回診體脂率變化。</canvas></div>
+  </div>
+
+  <div id="tab-history" class="section">
+    <div id="history-list"></div>
+  </div>
+
+  <div id="tab-add" class="section">
+    <div class="form-section">
+      <div class="form-grid">
+        <div class="form-group"><label>回診日期</label><input type="date" id="inp-date" /></div>
+        <div class="form-group"><label>體重 (kg)</label><input type="number" id="inp-weight" step="0.1" placeholder="56.8" /></div>
+        <div class="form-group"><label>體脂率 (%)</label><input type="number" id="inp-fat" step="0.1" placeholder="28.2" /></div>
+        <div class="form-group"><label>BMI</label><input type="number" id="inp-bmi" step="0.1" placeholder="21.9" /></div>
+        <div class="form-group"><label>腰圍 (cm)</label><input type="number" id="inp-waist" step="0.5" placeholder="74" /></div>
+        <div class="form-group"><label>下腹圍 (cm)</label><input type="number" id="inp-belly" step="0.5" placeholder="80" /></div>
+        <div class="form-group"><label>大腿圍 (cm)</label><input type="number" id="inp-thigh" step="0.5" placeholder="56" /></div>
+        <div class="form-group"><label>內臟脂肪</label><input type="number" id="inp-visceral" step="0.5" placeholder="" /></div>
+      </div>
+      <div class="form-group" style="margin-bottom:1rem;"><label>備註（埋線部位、感受等）</label><input type="text" id="inp-note" placeholder="例：腹部埋線10針，稍微刺痛" /></div>
+      <button class="btn-primary" onclick="addRecord()"><i class="ti ti-device-floppy" aria-hidden="true"></i> 儲存這次的紀錄</button>
+    </div>
+  </div>
+
+  <div id="tab-diet" class="section">
+    <div class="diet-tips">
+      <div class="diet-tip-title"><i class="ti ti-ban" aria-hidden="true" style="color:#D85A30;"></i> 不能吃</div>
+      <span class="tip-tag tip-no">麵食</span>
+      <span class="tip-tag tip-no">喝湯</span>
+      <span class="tip-tag tip-no">晚餐</span>
+      <span class="tip-tag tip-no">含糖飲料</span>
+      <span class="tip-tag tip-no">高糖食物</span>
+      <span class="tip-tag tip-no">高油脂</span>
+    </div>
+    <div class="diet-tips">
+      <div class="diet-tip-title"><i class="ti ti-check" aria-hidden="true" style="color:#0F6E56;"></i> 可以吃</div>
+      <span class="tip-tag tip-ok">飯</span><span class="tip-tag tip-ok">葉菜</span><span class="tip-tag tip-ok">魚</span><span class="tip-tag tip-ok">蛋</span><span class="tip-tag tip-ok">里肌肉</span><span class="tip-tag tip-ok">雞胸</span><span class="tip-tag tip-ok">牛排</span><span class="tip-tag tip-ok">蝦</span><span class="tip-tag tip-ok">紅蘿蔔</span><span class="tip-tag tip-ok">茭白筍</span><span class="tip-tag tip-ok">菇類</span><span class="tip-tag tip-ok">木耳</span><span class="tip-tag tip-ok">海帶</span><span class="tip-tag tip-ok">秋葵</span><span class="tip-tag tip-ok">白蘿蔔</span><span class="tip-tag tip-ok">黑咖啡</span><span class="tip-tag tip-ok">地瓜（冷的）</span>
+    </div>
+    <div class="diet-tips">
+      <div class="diet-tip-title"><i class="ti ti-flame" aria-hidden="true" style="color:#BA7517;"></i> 烹調方式</div>
+      <span class="tip-tag" style="background:#FAEEDA;color:#633806;">川燙</span>
+      <span class="tip-tag" style="background:#FAEEDA;color:#633806;">清蒸</span>
+      <span class="tip-tag" style="background:#FAEEDA;color:#633806;">清炒</span>
+    </div>
+    <div class="diet-tips">
+      <div class="diet-tip-title"><i class="ti ti-sun" aria-hidden="true" style="color:#BA7517;"></i> 早餐選擇</div>
+      <span class="tip-tag tip-ok">水煮蛋</span><span class="tip-tag tip-ok">冷地瓜</span><span class="tip-tag tip-ok">蔬菜</span><span class="tip-tag tip-ok">茶碗蒸</span><span class="tip-tag tip-ok">黑咖啡</span><span class="tip-tag tip-ok">雞/魚/牛肉排</span>
+    </div>
+    <div class="diet-tips">
+      <div class="diet-tip-title"><i class="ti ti-cloud" aria-hidden="true" style="color:#185FA5;"></i> 午餐選擇</div>
+      <span class="tip-tag" style="background:#E6F1FB;color:#0C447C;">低GI餐</span>
+      <span class="tip-tag" style="background:#E6F1FB;color:#0C447C;">蔬食健康餐</span>
+      <span class="tip-tag" style="background:#E6F1FB;color:#0C447C;">便當</span>
+      <span class="tip-tag" style="background:#E6F1FB;color:#0C447C;">牛排</span>
+      <span class="tip-tag" style="background:#E6F1FB;color:#0C447C;">蝦/魚海鮮</span>
+    </div>
+    <div style="background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:12px 14px; font-size:12px; color:var(--color-text-secondary);">
+      <strong style="color:var(--color-text-primary); font-weight:500;">熱量參考</strong><br>
+      BMR 1251 kcal｜維持量（靜態）約 1,501 kcal｜維持量（輕度活動）約 1,720 kcal<br>
+      建議每日攝取：約 1,100–1,200 kcal（赤字 300–400 kcal）
+    </div>
+  </div>
+
+  <div id="tab-menu" class="section">
+    <div class="menu-tips">
+      <span><span class="tip-dot" style="background:#BA7517;"></span>每日目標 1,100–1,200 kcal</span>
+      <span><span class="tip-dot" style="background:#1D9E75;"></span>只吃早午餐，不吃晚餐</span>
+      <span><span class="tip-dot" style="background:#533AB7;"></span>川燙、清蒸、清炒</span>
+    </div>
+    <div class="week-tabs">
+      <button class="week-tab active" onclick="switchWeek(1)">第一週</button>
+      <button class="week-tab" onclick="switchWeek(2)">第二週</button>
+    </div>
+    <div id="week1" class="week-content active"></div>
+    <div id="week2" class="week-content"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const INITIAL = {
+  date: '2026-06-22',
+  weight: 56.8, fat: 28.2, bmi: 21.9,
+  waist: 74, belly: 80, thigh: 56,
+  visceral: null, note: '首次埋線，初始紀錄'
+};
+const GOALS = { weight: 48, fat: 22, visceral: 4 };
+const MONTH1_GOAL = 53.8;
+
+function loadRecords() {
+  try { return JSON.parse(localStorage.getItem('acuRecords') || 'null') || [INITIAL]; }
+  catch(e) { return [INITIAL]; }
+}
+function saveRecords(r) { localStorage.setItem('acuRecords', JSON.stringify(r)); }
+
+let records = loadRecords();
+let weightChart, fatChart;
+
+function switchTab(name) {
+  const tabNames = ['dashboard','history','add','diet','menu'];
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', tabNames[i] === name));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'history') renderHistory();
+  if (name === 'menu') renderMenu();
+}
+
+const MENU_DATA = {
+  w1: [
+    { day: '週一', kcal: '約 1,120 kcal',
+      b: { main: '水煮蛋 2 顆 + 冷地瓜 1 小條', side: '燙菠菜、黑咖啡（無糖）', kcal: '~320 kcal' },
+      l: { main: '雞胸肉便當', side: '糙米飯半碗、燙花椰菜、炒木耳、滷蛋', kcal: '~800 kcal' } },
+    { day: '週二', kcal: '約 1,150 kcal',
+      b: { main: '茶碗蒸 + 里肌肉片', side: '燙秋葵、黑咖啡', kcal: '~340 kcal' },
+      l: { main: '清蒸魚 + 白飯半碗', side: '炒茭白筍、燙葉菜、薑絲', kcal: '~810 kcal' } },
+    { day: '週三', kcal: '約 1,100 kcal',
+      b: { main: '水煮蛋 2 顆 + 冷地瓜', side: '燙紅蘿蔔、黑咖啡', kcal: '~310 kcal' },
+      l: { main: '蝦仁蒸蛋 + 糙米飯半碗', side: '燙白蘿蔔、炒菇類', kcal: '~790 kcal' } },
+    { day: '週四', kcal: '約 1,180 kcal',
+      b: { main: '雞胸肉排 + 茶碗蒸', side: '燙菠菜、黑咖啡', kcal: '~360 kcal' },
+      l: { main: '牛排（150g）', side: '白飯半碗、燙花椰菜、炒海帶絲', kcal: '~820 kcal' } },
+    { day: '週五', kcal: '約 1,120 kcal',
+      b: { main: '水煮蛋 2 顆 + 冷地瓜', side: '燙秋葵、黑咖啡', kcal: '~320 kcal' },
+      l: { main: '清蒸蝦（10 隻）+ 糙米半碗', side: '炒茭白筍、燙葉菜、蒜末', kcal: '~800 kcal' } },
+    { day: '週六', kcal: '約 1,160 kcal',
+      b: { main: '鮭魚排 + 水煮蛋', side: '燙菠菜、黑咖啡', kcal: '~370 kcal' },
+      l: { main: '雞腿便當（去皮）', side: '糙米半碗、炒木耳、燙秋葵', kcal: '~790 kcal' } },
+    { day: '週日', kcal: '約 1,100 kcal',
+      b: { main: '茶碗蒸 + 冷地瓜', side: '燙紅蘿蔔、黑咖啡', kcal: '~300 kcal' },
+      l: { main: '海鮮蒸蛋（蝦+蛤蜊）', side: '白飯半碗、燙花椰菜、炒菇', kcal: '~800 kcal' } },
+  ],
+  w2: [
+    { day: '週一', kcal: '約 1,130 kcal',
+      b: { main: '水煮蛋 2 顆 + 冷地瓜', side: '燙秋葵、黑咖啡', kcal: '~320 kcal' },
+      l: { main: '清蒸鱸魚 + 白飯半碗', side: '炒茭白筍、燙葉菜、薑蒜', kcal: '~810 kcal' } },
+    { day: '週二', kcal: '約 1,150 kcal',
+      b: { main: '雞胸肉片 + 茶碗蒸', side: '燙菠菜、黑咖啡', kcal: '~350 kcal' },
+      l: { main: '牛腱便當（滷）', side: '糙米半碗、燙白蘿蔔、炒木耳', kcal: '~800 kcal' } },
+    { day: '週三', kcal: '約 1,110 kcal',
+      b: { main: '水煮蛋 2 顆 + 冷地瓜', side: '燙紅蘿蔔、黑咖啡', kcal: '~310 kcal' },
+      l: { main: '清炒蝦仁 + 白飯半碗', side: '燙花椰菜、炒海帶絲', kcal: '~800 kcal' } },
+    { day: '週四', kcal: '約 1,190 kcal',
+      b: { main: '旗魚排 + 水煮蛋', side: '燙秋葵、黑咖啡', kcal: '~370 kcal' },
+      l: { main: '牛排（150g）', side: '糙米半碗、燙葉菜、炒菇', kcal: '~820 kcal' } },
+    { day: '週五', kcal: '約 1,120 kcal',
+      b: { main: '茶碗蒸 + 里肌肉片', side: '燙菠菜、黑咖啡', kcal: '~330 kcal' },
+      l: { main: '清蒸蛤蜊 + 糙米半碗', side: '炒茭白筍、燙紅蘿蔔、辣椒蒜', kcal: '~790 kcal' } },
+    { day: '週六', kcal: '約 1,140 kcal',
+      b: { main: '水煮蛋 2 顆 + 冷地瓜', side: '燙花椰菜、黑咖啡', kcal: '~320 kcal' },
+      l: { main: '海鮮丼（蝦、魚、花枝）', side: '白飯半碗、燙秋葵、炒木耳', kcal: '~820 kcal' } },
+    { day: '週日', kcal: '約 1,100 kcal',
+      b: { main: '雞蛋豆腐（蒸）+ 冷地瓜', side: '燙葉菜、黑咖啡', kcal: '~300 kcal' },
+      l: { main: '清蒸鮭魚 + 白飯半碗', side: '炒菇類、燙白蘿蔔、薑絲', kcal: '~800 kcal' } },
+  ]
+};
+
+function renderMenu() {
+  ['w1','w2'].forEach((key, idx) => {
+    document.getElementById('week' + (idx+1)).innerHTML = MENU_DATA[key].map(d => `
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-name">${d.day}</span>
+          <span class="day-kcal">${d.kcal}</span>
+        </div>
+        <div class="meals">
+          <div class="meal">
+            <span class="meal-tag tag-b">早餐</span>
+            <div class="meal-main">${d.b.main}</div>
+            <div class="meal-side">${d.b.side}</div>
+            <div class="kcal-badge">${d.b.kcal}</div>
+          </div>
+          <div class="meal">
+            <span class="meal-tag tag-l">午餐</span>
+            <div class="meal-main">${d.l.main}</div>
+            <div class="meal-side">${d.l.side}</div>
+            <div class="kcal-badge">${d.l.kcal}</div>
+          </div>
+        </div>
+      </div>`).join('');
+  });
+}
+
+function switchWeek(n) {
+  document.querySelectorAll('.week-tab').forEach((t, i) => t.classList.toggle('active', i === n - 1));
+  document.querySelectorAll('.week-content').forEach((c, i) => c.classList.toggle('active', i === n - 1));
+}
+
+function renderDashboard() {
+  const latest = records[records.length - 1];
+  const first = records[0];
+  const prev = records.length > 1 ? records[records.length - 2] : null;
+
+  function diff(cur, pre, key, lower) {
+    if (!pre || pre[key] == null || cur[key] == null) return '';
+    const d = (cur[key] - pre[key]).toFixed(1);
+    if (d == 0) return '<span class="diff-same">— 持平</span>';
+    const sign = d > 0 ? '+' : '';
+    const cls = (lower ? d < 0 : d > 0) ? 'diff-down' : 'diff-up';
+    return `<span class="${cls}">${sign}${d}</span>`;
+  }
+
+  const metricsHtml = [
+    { label: '體重', val: latest.weight, unit: 'kg', diff: diff(latest, prev, 'weight', true) },
+    { label: '體脂率', val: latest.fat, unit: '%', diff: diff(latest, prev, 'fat', true) },
+    { label: 'BMI', val: latest.bmi, unit: '', diff: diff(latest, prev, 'bmi', true) },
+    { label: '腰圍', val: latest.waist, unit: 'cm', diff: diff(latest, prev, 'waist', true) },
+    { label: '下腹圍', val: latest.belly, unit: 'cm', diff: diff(latest, prev, 'belly', true) },
+    { label: '大腿圍', val: latest.thigh, unit: 'cm', diff: diff(latest, prev, 'thigh', true) },
+  ].map(m => `<div class="metric-card">
+    <div class="metric-label">${m.label}</div>
+    <div class="metric-value">${m.val != null ? m.val : '—'}<span class="metric-unit">${m.unit}</span></div>
+    <div class="metric-diff">${m.diff || ''}</div>
+  </div>`).join('');
+  document.getElementById('metrics-grid').innerHTML = metricsHtml;
+
+  const wLost = (first.weight - latest.weight).toFixed(1);
+  const wGoal = first.weight - GOALS.weight;
+  const wProg = Math.min(100, Math.max(0, (wLost / wGoal * 100)));
+  const m1Prog = Math.min(100, Math.max(0, (wLost / 3 * 100)));
+  const fatLost = (first.fat - latest.fat).toFixed(1);
+  const fatGoal = first.fat - GOALS.fat;
+  const fatProg = Math.min(100, Math.max(0, (fatLost / fatGoal * 100)));
+
+  document.getElementById('goal-bars').innerHTML = `
+    <div class="goal-item">
+      <div class="goal-row"><span class="goal-name"><i class="ti ti-weight" aria-hidden="true"></i> 終極目標體重 48kg</span><span class="goal-nums">${latest.weight}kg → 48kg（已減 ${Math.max(0, wLost)} kg）</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${parseFloat(wProg).toFixed(1)}%; background:#7F77DD;"></div></div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-row"><span class="goal-name"><i class="ti ti-calendar" aria-hidden="true"></i> 第一個月目標 −3kg</span><span class="goal-nums">${Math.max(0, wLost)} / 3 kg</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${parseFloat(m1Prog).toFixed(1)}%; background:#1D9E75;"></div></div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-row"><span class="goal-name"><i class="ti ti-percentage" aria-hidden="true"></i> 體脂目標 22%</span><span class="goal-nums">${latest.fat}% → 22%（已降 ${Math.max(0, fatLost)} %）</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${parseFloat(fatProg).toFixed(1)}%; background:#D85A30;"></div></div>
+    </div>
+  `;
+
+  const labels = records.map(r => r.date.replace('2026-', ''));
+  const weights = records.map(r => r.weight);
+  const fats = records.map(r => r.fat);
+
+  if (weightChart) weightChart.destroy();
+  weightChart = new Chart(document.getElementById('weightChart'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: '體重', data: weights, borderColor: '#7F77DD', backgroundColor: 'rgba(127,119,221,0.08)', tension: 0.3, pointRadius: 5, pointBackgroundColor: '#7F77DD', fill: true },
+        { label: '第一月目標', data: labels.map(() => MONTH1_GOAL), borderColor: '#1D9E75', borderDash: [5,4], pointRadius: 0, borderWidth: 1.5 },
+        { label: '最終目標', data: labels.map(() => GOALS.weight), borderColor: '#D85A30', borderDash: [3,3], pointRadius: 0, borderWidth: 1.5 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { font: { size: 11 } }, grid: { display: false } },
+        y: { ticks: { font: { size: 11 } }, min: 46, max: Math.max(...weights) + 1 }
+      }
+    }
+  });
+
+  if (fatChart) fatChart.destroy();
+  fatChart = new Chart(document.getElementById('fatChart'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: '體脂率', data: fats, borderColor: '#D85A30', backgroundColor: 'rgba(216,90,48,0.07)', tension: 0.3, pointRadius: 5, pointBackgroundColor: '#D85A30', fill: true },
+        { label: '目標', data: labels.map(() => GOALS.fat), borderColor: '#1D9E75', borderDash: [4,3], pointRadius: 0, borderWidth: 1.5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { font: { size: 11 } }, grid: { display: false } },
+        y: { ticks: { font: { size: 11 } }, min: 20, max: Math.max(...fats) + 1 }
+      }
+    }
+  });
+}
+
+function renderHistory() {
+  const rev = [...records].reverse();
+  document.getElementById('history-list').innerHTML = rev.map(r => {
+    const badge = r.date === INITIAL.date ? '<span class="badge-first">初始</span>' : '';
+    const items = [
+      { l: '體重', v: r.weight ? r.weight + ' kg' : '—' },
+      { l: '體脂', v: r.fat ? r.fat + ' %' : '—' },
+      { l: 'BMI', v: r.bmi || '—' },
+      { l: '腰圍', v: r.waist ? r.waist + ' cm' : '—' },
+      { l: '下腹圍', v: r.belly ? r.belly + ' cm' : '—' },
+      { l: '大腿圍', v: r.thigh ? r.thigh + ' cm' : '—' },
+    ];
+    return `<div class="record-card">
+      <div class="record-date">${r.date}${badge}</div>
+      <div class="record-grid">${items.map(it => `<div class="record-item"><span class="record-item-label">${it.l} </span><span class="record-item-val">${it.v}</span></div>`).join('')}</div>
+      ${r.note ? `<div style="font-size:12px; color:var(--color-text-secondary); margin-top:8px;">備註：${r.note}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function addRecord() {
+  const d = document.getElementById('inp-date').value;
+  const w = parseFloat(document.getElementById('inp-weight').value);
+  const f = parseFloat(document.getElementById('inp-fat').value);
+  const b = parseFloat(document.getElementById('inp-bmi').value);
+  const ws = parseFloat(document.getElementById('inp-waist').value);
+  const bl = parseFloat(document.getElementById('inp-belly').value);
+  const th = parseFloat(document.getElementById('inp-thigh').value);
+  const vi = parseFloat(document.getElementById('inp-visceral').value);
+  const note = document.getElementById('inp-note').value;
+
+  if (!d || isNaN(w)) { alert('請至少填寫日期和體重！'); return; }
+
+  const rec = {
+    date: d, weight: w,
+    fat: isNaN(f) ? null : f,
+    bmi: isNaN(b) ? null : b,
+    waist: isNaN(ws) ? null : ws,
+    belly: isNaN(bl) ? null : bl,
+    thigh: isNaN(th) ? null : th,
+    visceral: isNaN(vi) ? null : vi,
+    note: note || ''
+  };
+
+  const existing = records.findIndex(r => r.date === d);
+  if (existing >= 0) records[existing] = rec;
+  else { records.push(rec); records.sort((a, b) => a.date.localeCompare(b.date)); }
+
+  saveRecords(records);
+  ['inp-date','inp-weight','inp-fat','inp-bmi','inp-waist','inp-belly','inp-thigh','inp-visceral','inp-note'].forEach(id => document.getElementById(id).value = '');
+  switchTab('dashboard');
+}
+
+document.getElementById('inp-date').value = new Date().toISOString().slice(0, 10);
+renderDashboard();
+</script>
+</body>
+</html>
